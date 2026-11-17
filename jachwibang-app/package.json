@@ -30,6 +30,7 @@
     "react-native-worklets": "0.10.1"
   },
   "devDependencies": {
+    "@google/genai": "^3.0.0",
     "@types/react": "~19.2.2",
     "eslint": "^9.0.0",
     "eslint-config-expo": "~57.0.2",
@@ -44,7 +45,8 @@
     "build:simulator": "node ./scripts/build-simulator.js",
     "embed:simulator": "node ./scripts/embed-simulator.js",
     "copy:standalone": "node ./scripts/copy-standalone.js",
-    "test": "node --no-warnings --test \"tests/*.test.mjs\""
+    "test": "node --no-warnings --test \"tests/*.test.mjs\"",
+    "floorplan:test": "node tools/floorplan/read-plan.mjs"
   },
   "private": true
 }

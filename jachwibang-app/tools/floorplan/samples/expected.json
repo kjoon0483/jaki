@@ -1,0 +1,30 @@
+{
+  "01-rect-3600x6000": {
+    "width_cm": 360,
+    "depth_cm": 600,
+    "door_wall": "bottom",
+    "cut": null
+  },
+  "02-rect-3200x4800": {
+    "width_cm": 320,
+    "depth_cm": 480,
+    "door_wall": "bottom",
+    "cut": null
+  },
+  "03-L-4000x5500-ne1200x1500": {
+    "width_cm": 400,
+    "depth_cm": 550,
+    "door_wall": "bottom",
+    "cut": {
+      "corner": "ne",
+      "width_cm": 120,
+      "depth_cm": 150
+    }
+  },
+  "04-nolabels": {
+    "width_cm": null,
+    "depth_cm": null,
+    "door_wall": "bottom",
+    "cut": null
+  }
+}
