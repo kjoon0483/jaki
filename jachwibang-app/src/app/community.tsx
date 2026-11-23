@@ -10,6 +10,7 @@ import { RoomViewer } from '@/components/community/room-viewer';
 import { SafetySheet } from '@/components/community/safety-sheet';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
+import { PostSkeleton } from '@/components/ui/skeleton';
 import { Spacing } from '@/constants/theme';
 import { POST_TOPICS } from '@/data/topics';
 import { Post, PostComment, useCommunity } from '@/hooks/use-community';
@@ -113,7 +114,11 @@ export default function CommunityScreen() {
           </Pressable>
         </Card>
       ) : loading && posts.length === 0 ? (
-        <ActivityIndicator color={theme.accent} style={{ marginVertical: Spacing.five }} />
+        <>
+          <PostSkeleton />
+          <PostSkeleton photo />
+          <PostSkeleton />
+        </>
       ) : visible.length === 0 ? (
         <Card style={styles.empty}>
           <Ionicons name="chatbubbles-outline" size={26} color={theme.accent} />

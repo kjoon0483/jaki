@@ -5967,10 +5967,24 @@
     if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(msg));
     else if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: 'oneroom' }, msg), '*');
   }
+  // 저장하지 않은 변경 알리기: 기준(불러온·저장한 방)과 지금 방을 비교해서 달라지면 앱에 'dirty'를 보낸다.
+  // 사용자가 화면을 만진 직후에만(손을 뗀 뒤 잠깐 기다렸다가) 비교하므로 평소에는 계산하지 않는다.
+  let cleanJson = null, dirtySent = null, dirtyTimer = 0;
+  function roomJson(st) { const c = Object.assign({}, st); delete c.thumb; return JSON.stringify(c); }
+  function checkDirty() {
+    if (readonly || cleanJson === null) return;
+    const d = roomJson(snapshot()) !== cleanJson;
+    if (d !== dirtySent) { dirtySent = d; sendToApp({ type: 'dirty', on: d }); }
+  }
+  function markClean(st) { cleanJson = roomJson(st || snapshot()); dirtySent = null; checkDirty(); }
+  ['pointerup', 'keyup', 'change', 'click', 'touchend'].forEach(function (ev) {
+    document.addEventListener(ev, function () { clearTimeout(dirtyTimer); dirtyTimer = setTimeout(checkDirty, 350); }, true);
+  });
   function receive(msg) {
     if (!msg || typeof msg !== 'object') return;
-    if (msg.type === 'init') { paused = !!msg.paused; if (msg.state) loadState(msg.state); setReadonly(msg.readonly); sendToApp({ type: 'loaded' }); }
-    else if (msg.type === 'load') { const ok = loadState(msg.state); sendToApp({ type: 'loaded', ok: ok }); }
+    if (msg.type === 'init') { paused = !!msg.paused; if (msg.state) loadState(msg.state); setReadonly(msg.readonly); markClean(); sendToApp({ type: 'loaded' }); }
+    else if (msg.type === 'load') { const ok = loadState(msg.state); markClean(); sendToApp({ type: 'loaded', ok: ok }); }
+    else if (msg.type === 'markClean') markClean(msg.state);
     else if (msg.type === 'serialize') {
       const st = snapshot();
       if (msg.thumb) { const t = captureThumb(); if (t) st.thumb = t; }

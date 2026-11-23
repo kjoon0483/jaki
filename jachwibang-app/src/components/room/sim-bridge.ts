@@ -15,6 +15,8 @@ export interface RoomSimulatorHandle {
   load: (state: RoomData) => void;
   /** Reloads the simulator with its default starter room. */
   reset: () => void;
+  /** Tells the simulator this room is now saved, so later edits count as unsaved changes again. */
+  markClean: (state: RoomData) => void;
 }
 
 export interface RoomSimulatorProps {
@@ -24,6 +26,8 @@ export interface RoomSimulatorProps {
   initialState?: RoomData | null;
   /** Never draws on its own (a hidden page that only takes preview photos), to save battery. */
   paused?: boolean;
+  /** Called when the room starts or stops differing from the last loaded/saved version. */
+  onDirtyChange?: (dirty: boolean) => void;
   ref?: Ref<RoomSimulatorHandle>;
 }
 
@@ -34,7 +38,7 @@ type OutMsg = { type: string; [k: string]: unknown };
  * to the page (WebView.injectJavaScript on native, iframe.postMessage on web); the platform view
  * calls `onMessage` with whatever the page posts back.
  */
-export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialState, paused, ref }: RoomSimulatorProps) {
+export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialState, paused, onDirtyChange, ref }: RoomSimulatorProps) {
   const ready = useRef(false);
   const queue = useRef<OutMsg[]>([]);
   const pending = useRef(new Map<number, (s: RoomData) => void>());
@@ -43,6 +47,10 @@ export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialSta
   const nextId = useRef(1);
   const init = useRef({ readonly, initialState, paused });
   init.current = { readonly, initialState, paused };
+  const dirtyCb = useRef(onDirtyChange);
+  useEffect(() => {
+    dirtyCb.current = onDirtyChange;
+  }, [onDirtyChange]);
 
   const post = useCallback(
     (msg: OutMsg) => {
@@ -55,7 +63,7 @@ export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialSta
   const onMessage = useCallback(
     (msg: unknown) => {
       if (!msg || typeof msg !== 'object') return;
-      const m = msg as { type?: string; id?: number; state?: RoomData };
+      const m = msg as { type?: string; id?: number; state?: RoomData; on?: boolean };
       if (m.type === 'ready') {
         // The page (re)started: hand it the room + mode, then flush anything sent early.
         ready.current = true;
@@ -67,6 +75,8 @@ export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialSta
         });
         queue.current.splice(0).forEach(send);
         onReady.current.splice(0).forEach((fn) => fn());
+      } else if (m.type === 'dirty') {
+        dirtyCb.current?.(!!m.on);
       } else if (m.type === 'state' && m.id !== undefined && m.state) {
         pending.current.get(m.id)?.(m.state);
         pending.current.delete(m.id);
@@ -92,6 +102,7 @@ export function useSimBridge(send: (msg: OutMsg) => void, { readonly, initialSta
           else onReady.current.push(startTimer);
         }),
       load: (state) => post({ type: 'load', state }),
+      markClean: (state) => post({ type: 'markClean', state }),
       reset: () => {
         ready.current = false; // the page reloads and will announce 'ready' again
         send({ type: 'reset' });

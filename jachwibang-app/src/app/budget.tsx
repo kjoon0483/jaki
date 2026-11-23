@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BudgetGoalSheet } from '@/components/budget/budget-goal-sheet';
 import { ExpenseSheet } from '@/components/budget/expense-sheet';
@@ -8,6 +8,7 @@ import { MonthPickerSheet } from '@/components/budget/month-picker-sheet';
 import { Card } from '@/components/ui/card';
 import { Screen } from '@/components/ui/screen';
 import { Segmented } from '@/components/ui/segmented';
+import { ListSkeleton } from '@/components/ui/skeleton';
 import { Spacing } from '@/constants/theme';
 import { categoryIcon } from '@/data/categories';
 import { useTheme } from '@/hooks/use-theme';
@@ -183,6 +184,9 @@ export default function BudgetScreen() {
     );
   }
 
+  // 처음 불러오는 중: 빈 안내 대신 내용 모양의 뼈대를 보여준다.
+  const firstLoad = !error && ((loading && expenses.length === 0) || (monthLoading && monthEntries.length === 0));
+
   const usedRatio = monthlyBudget ? Math.min(1, total / monthlyBudget) : 0;
   const over = monthlyBudget ? total > monthlyBudget : false;
   const otherYear = year !== now.getFullYear();
@@ -279,8 +283,6 @@ export default function BudgetScreen() {
             <Text style={[styles.link, { color: theme.accent }]}>다시 시도</Text>
           </Pressable>
         </Card>
-      ) : (loading && expenses.length === 0) || (monthLoading && monthEntries.length === 0) ? (
-        <ActivityIndicator color={theme.accent} style={{ marginVertical: Spacing.four }} />
       ) : null}
 
       <Segmented options={VIEWS} value={view} onChange={setView} />
@@ -346,7 +348,9 @@ export default function BudgetScreen() {
             </View>
           </Card>
 
-          {selectedDay
+          {firstLoad
+            ? <ListSkeleton rows={2} />
+            : selectedDay
             ? groups.length === 0
               ? renderEmpty(null, `${formatDateLabel(selectedDay)}에는 기록이 없어요.`)
               : <Card style={styles.list}>{groups.map(renderGroup)}</Card>
@@ -355,12 +359,16 @@ export default function BudgetScreen() {
       )}
 
       {view === 'list' &&
-        (groups.length === 0
+        (firstLoad
+          ? <ListSkeleton rows={4} />
+          : groups.length === 0
           ? renderEmpty('receipt-outline', '아직 기록이 없어요.\n오른쪽 아래 + 버튼으로 수입·지출을 적어보세요.')
           : <Card style={styles.list}>{groups.map(renderGroup)}</Card>)}
 
       {view === 'stats' &&
-        (byCategory.length === 0 ? (
+        (firstLoad ? (
+          <ListSkeleton rows={3} />
+        ) : byCategory.length === 0 ? (
           renderEmpty('pie-chart-outline', `${month + 1}월 지출이 생기면 어디에 썼는지 보여드려요.`)
         ) : (
           <Card style={styles.catCard}>

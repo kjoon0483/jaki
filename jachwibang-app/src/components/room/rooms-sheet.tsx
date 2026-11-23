@@ -1,8 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
+import { ListSkeleton } from '@/components/ui/skeleton';
 import { Spacing } from '@/constants/theme';
 import type { SavedRoom } from '@/hooks/use-rooms';
 import { useTheme } from '@/hooks/use-theme';
@@ -42,7 +43,7 @@ export function RoomsSheet({
       {error ? (
         <Text style={[styles.msg, { color: theme.danger }]}>{error}</Text>
       ) : loading && rooms.length === 0 ? (
-        <ActivityIndicator color={theme.accent} style={{ marginVertical: Spacing.four }} />
+        <ListSkeleton rows={3} />
       ) : rooms.length === 0 ? (
         <View style={styles.empty}>
           <Ionicons name="cube-outline" size={26} color={theme.accent} />
