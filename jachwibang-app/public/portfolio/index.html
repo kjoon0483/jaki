@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="자취생용 가계부 + 3D 방 꾸미기 + 커뮤니티 앱 프로젝트">
+<meta name="description" content="자취생이 돈 관리와 방 꾸미기를 앱 하나로 할 수 있게, 가계부 · 3D 원룸 꾸미기 · 커뮤니티를 합친 앱">
 <meta property="og:title" content="자취방 키우기">
-<meta property="og:description" content="자취생용 가계부 + 3D 방 꾸미기 + 커뮤니티 앱 프로젝트">
+<meta property="og:description" content="자취생이 돈 관리와 방 꾸미기를 앱 하나로 할 수 있게, 가계부 · 3D 원룸 꾸미기 · 커뮤니티를 합친 앱">
 <meta property="og:image" content="https://jaki-rust.vercel.app/og-image.jpg">
 <link rel="icon" href="/favicon.ico">
 <title>자취방 키우기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root {
   --bg: #FFFFFF;
@@ -36,31 +39,34 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif; font-size: 16px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
-main { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 96px; }
-h1 { font-size: 2.25rem; line-height: 1.25; margin: 0 0 6px; }
-h2 { font-size: 1.5rem; margin: 48px 0 10px; scroll-margin-top: 16px; }
-h3 { font-size: 1.1rem; margin: 0; }
-p { margin: 0 0 8px; }
-ul { margin: 0 0 10px; padding-left: 1.4em; }
-li { margin-bottom: 3px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 760px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 56px 96px; }
+h1 { font-size: 2.25rem; line-height: 1.25; margin: 0 0 8px; font-weight: 700; }
+h2 { font-size: 1.375rem; font-weight: 700; margin: 64px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+h3 { font-size: 1.0625rem; font-weight: 700; margin: 0; line-height: 1.5; }
+p { margin: 0 0 10px; }
+ul { margin: 0 0 12px; padding-left: 1.3em; }
+li { margin-bottom: 4px; }
+li::marker { color: var(--muted); }
+b { font-weight: 700; }
 a { color: var(--link); }
-a:focus-visible, summary:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
-.sub { color: var(--muted); font-size: 1.0625rem; margin-bottom: 18px; }
+.sub { color: var(--muted); font-size: 1.0625rem; margin-bottom: 20px; }
 .small { color: var(--muted); font-size: 0.875rem; }
 
 /* 버튼 */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .btn-note { margin-bottom: 24px; }
-.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: 0.9375rem; font-weight: 600; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
 .btn:hover { background: var(--hover); }
 .btn.main { background: var(--btn); border-color: var(--btn); color: var(--btn-fg); }
 .btn.main:hover { filter: brightness(1.1); background: var(--btn); }
 
 /* 노션 속성 목록 */
-.props { margin: 0 0 8px; font-size: 0.9375rem; }
-.props div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 5px 0; }
+.props { margin: 0 0 24px; font-size: 0.9375rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 20px; }
+.props div { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 10px 0; }
+.props div + div { border-top: 1px solid var(--line); }
 .props dt { color: var(--muted); }
 .props dd { margin: 0; min-width: 0; }
 
@@ -69,24 +75,27 @@ hr { border: none; border-top: 1px solid var(--line); margin: 32px 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #FFFFFF; }
 .shot a:hover img { border-color: var(--link); }
 .shot figcaption { color: var(--muted); font-size: 0.8125rem; margin-top: 6px; }
-.gallery { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; margin: 16px 0 8px; align-items: start; }
+/* 두 이미지 높이가 같도록 비율(1.6 : 1.24)대로 칸을 나눔 */
+.gallery { display: grid; grid-template-columns: 1.6fr 1.24fr; gap: 12px; margin: 0 0 8px; align-items: start; }
 .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 4px; }
 .phones img { border-radius: 10px; }
-.arch { margin: 16px 0 8px; }
-.arch svg { display: block; width: 100%; max-width: 400px; height: auto; font-family: inherit; }
+.arch { margin: 20px 0 8px; padding: 24px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.arch svg { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; font-family: inherit; }
 .arch .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
 .arch .box.main { fill: var(--callout); stroke: var(--link); }
-.arch .t { fill: var(--fg); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.arch .t { fill: var(--fg); font-size: 14px; font-weight: 700; text-anchor: middle; }
 .arch .s { fill: var(--muted); font-size: 11.5px; text-anchor: middle; }
 .arch .s.l { text-anchor: start; }
 .arch .ln { stroke: var(--muted); stroke-width: 1.5; }
 .arch .ah { fill: var(--muted); }
 
 /* 목차 */
-.toc { list-style: none; padding: 0; margin: 0; font-size: 0.9375rem; }
+.toc-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 32px 0 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.toc-label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
+.toc { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: 0.9375rem; }
 .toc li { margin: 0; }
-.toc a { display: block; padding: 4px 6px; border-radius: 4px; color: var(--muted); text-decoration: none; }
-.toc a:hover { background: var(--hover); color: var(--fg); }
+.toc a { display: block; padding: 4px 10px; border-radius: 4px; color: var(--fg); text-decoration: none; }
+.toc a:hover { background: var(--hover); }
 
 .callout { display: flex; gap: 10px; background: var(--callout); padding: 14px 16px; border-radius: 6px; margin: 8px 0 14px; }
 .callout p:last-child { margin: 0; }
@@ -97,24 +106,16 @@ pre code { background: none; color: var(--fg); padding: 0; font-size: inherit; }
 
 table { border-collapse: collapse; font-size: 0.9375rem; margin: 6px 0 12px; width: 100%; }
 th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
-th { font-weight: 600; background: var(--code-bg); }
+th { font-weight: 500; background: var(--code-bg); }
 td:first-child { white-space: nowrap; }
 .tbl { overflow-x: auto; }
 
-/* 토글 (트러블슈팅) */
-details { border-bottom: 1px solid var(--line); }
-details:first-of-type { border-top: 1px solid var(--line); }
-summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; padding: 14px 4px; border-radius: 4px; }
-summary h3 { grid-column: 2; grid-row: 1; }
-summary::-webkit-details-marker { display: none; }
-summary::before { grid-column: 1; grid-row: 1; content: "▶"; font-size: 0.7rem; color: var(--muted); transition: transform .15s; flex: none; }
-details[open] > summary::before { transform: rotate(90deg); }
-summary:hover { background: var(--hover); }
-summary .one { grid-column: 2; display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; margin-top: 2px; }
-.body { padding: 0 4px 18px 22px; }
-.body b { display: block; margin-top: 10px; }
-.toggle-all { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 4px 10px; font-size: 0.8125rem; cursor: pointer; margin-bottom: 8px; }
-.toggle-all:hover { background: var(--hover); color: var(--fg); }
+/* 트러블슈팅 카드 (항상 펼친 상태) */
+.case { border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px 12px; margin: 0 0 16px; }
+.case-head { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.case-head .one { display: block; color: var(--muted); font-size: 0.875rem; margin-top: 4px; }
+.case-head .one::before { content: "→ "; }
+.case .k { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--link); background: var(--callout); border-radius: 4px; padding: 1px 8px; margin: 4px 0 6px; }
 
 footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 0.875rem; }
 footer a { color: var(--muted); }
@@ -133,23 +134,22 @@ img { max-width: 100%; }
 @media print {
   @page { size: A4; margin: 12mm 10mm; }
   main { max-width: none; padding-block: 0; }
-  .toc, .toggle-all, footer a, summary::before { display: none; }
+  .toc-wrap, footer a { display: none; }
   .btn::after { content: attr(href); font-size: 0.7rem; font-weight: 400; color: var(--muted); }
   .btn.main::after { color: inherit; }
-  summary { display: block; cursor: auto; padding: 14px 0 6px; }
-  .body { padding: 0 0 14px 16px; }
-  h2, h3, summary, .body b { break-after: avoid; }
-  figure, pre, table, .arch, .phones, .callout { break-inside: avoid; }
+  h2 { margin-top: 40px; }
+  h2, h3, .case-head, .case .k { break-after: avoid; }
+  figure, pre, table, .arch, .phones, .callout, .props { break-inside: avoid; }
   .phones { display: grid; grid-template-columns: repeat(3, 128px); gap: 16px; overflow: visible; margin-right: 0; padding-right: 0; }
-  .arch svg { max-width: 360px; }
-  .body p:has(+ pre), .body b + p { break-after: avoid; }
+  .arch svg { max-width: 320px; }
+  .case p:has(+ pre), .case .k + p { break-after: avoid; }
 }
 </style>
 </head>
 <body>
 <main>
   <h1>자취방 키우기 🏠</h1>
-  <p class="sub">자취생용 가계부 + 3D 방 꾸미기 + 커뮤니티 앱</p>
+  <p class="sub">자취생이 돈 관리와 방 꾸미기를 앱 하나로 할 수 있게, 가계부 · 3D 원룸 꾸미기 · 커뮤니티를 합친 앱</p>
 
   <div class="btns">
     <a class="btn main" href="https://jaki-rust.vercel.app/sim.html" target="_blank" rel="noopener">3D 바로 해보기 (가입 X) ↗</a>
@@ -161,7 +161,8 @@ img { max-width: 100%; }
   <dl class="props">
     <div><dt>기간</dt><dd>2026.09.15 ~ 2026.11.03 (7주)</dd></div>
     <div><dt>팀</dt><dd>3명 (팀 프로젝트)</dd></div>
-    <div><dt>역할</dt><dd>앱 개발 담당, 3D 시뮬레이터 공동 개발</dd></div>
+    <div><dt>역할</dt><dd>앱 개발 전담 (화면·DB·연동·배포), 3D 시뮬레이터 공동 개발</dd></div>
+    <div><dt>기여도</dt><dd>앱 100% · 3D 시뮬레이터 50% · 전체 약 70%</dd></div>
     <div><dt>기술</dt><dd>React Native (Expo), TypeScript, Supabase, three.js, Vercel</dd></div>
   </dl>
 
@@ -176,15 +177,16 @@ img { max-width: 100%; }
     </figure>
   </div>
 
-  <hr>
-
-  <ul class="toc">
-    <li><a href="#intro">프로젝트 소개</a></li>
-    <li><a href="#stack">기술 스택</a></li>
-    <li><a href="#role">담당한 부분</a></li>
-    <li><a href="#trouble">트러블슈팅</a></li>
-    <li><a href="#retro">회고</a></li>
-  </ul>
+  <nav class="toc-wrap" aria-label="목차">
+    <span class="toc-label">목차</span>
+    <ul class="toc">
+      <li><a href="#intro">프로젝트 소개</a></li>
+      <li><a href="#stack">기술 스택</a></li>
+      <li><a href="#role">담당한 부분</a></li>
+      <li><a href="#trouble">트러블슈팅</a></li>
+      <li><a href="#retro">회고</a></li>
+    </ul>
+  </nav>
 
   <h2 id="intro">프로젝트 소개</h2>
   <ul>
@@ -262,30 +264,25 @@ img { max-width: 100%; }
   <p class="small">휴대폰 화면 기준 · 예시 데이터로 찍은 화면</p>
 
   <h2 id="trouble">트러블슈팅</h2>
-  <button class="toggle-all" type="button" id="toggle-all">모두 펼치기</button>
-
-  <details>
-    <summary><h3>1. 좋아요 수를 API로 직접 수정할 수 있었던 문제</h3><span class="one">RLS를 컬럼 단위 권한으로 다시 설정</span></summary>
-    <div class="body">
-      <b>상황</b>
+  <article class="case">
+    <div class="case-head"><h3>1. 좋아요 수를 API로 직접 수정할 수 있었던 문제</h3><span class="one">RLS를 컬럼 단위 권한으로 다시 설정</span></div>
+      <span class="k">상황</span>
       <p>RLS를 "본인 글은 수정 가능"으로만 설정해 둠 → 본인 글이면 <code>likes_count</code> 컬럼도 수정 가능한 상태였음. 앱 UI에는 그런 기능이 없어도 API 요청을 직접 보내면 9999로 바꿀 수 있음.</p>
-      <b>해결</b>
+      <span class="k">해결</span>
       <p>컬럼 단위로 권한을 다시 줌. 좋아요 수는 트리거에서만 바뀌게.</p>
 <pre><code>revoke insert, update on public.community_posts from anon, authenticated;
 
 grant update (body, topic, placed, room, room_name)
   on public.community_posts to authenticated;
 -- likes_count 빠짐 -&gt; 좋아요 트리거만 수정 가능</code></pre>
-    </div>
-  </details>
+  </article>
 
-  <details>
-    <summary><h3>2. 커뮤니티 탭 흰 화면 (모바일에서만)</h3><span class="one">React Compiler + non-null assertion(!) 조합 문제</span></summary>
-    <div class="body">
-      <b>상황</b>
+  <article class="case">
+    <div class="case-head"><h3>2. 커뮤니티 탭 흰 화면 (모바일에서만)</h3><span class="one">React Compiler + non-null assertion(!) 조합 문제</span></div>
+      <span class="k">상황</span>
       <p>배포 후 폰으로 커뮤니티 탭 들어가면 화면이 하얗게 멈춤. <code>tsc</code>는 통과했던 코드.</p>
       <p>콘솔: <code>Cannot read properties of null (reading 'author')</code></p>
-      <b>원인</b>
+      <span class="k">원인</span>
       <p>React Compiler가 켜져 있었는데, 삼항연산자 안에 있던 <code>safetyUser!.author</code>를 조건 밖에서 먼저 계산함. 신고 메뉴가 닫혀 있으면 <code>safetyUser</code>가 null이라 에러.</p>
 <pre><code>// before
 target={safety ? { kind: ..., author: safetyUser!.author } : null}
@@ -295,14 +292,14 @@ const safetyTarget = safety &amp;&amp; safetyUser
   ? { kind: ..., author: safetyUser.author }
   : null;</code></pre>
       <p>이후로 JSX props 안에서는 <code>!</code> 안 쓰기로 함. 배포 전에 모바일 화면에서 한번씩 띄워보는 것도 추가.</p>
-    </div>
-  </details>
+  </article>
 
-  <details>
-    <summary><h3>3. 3D 파일 업데이트할 때마다 연동 코드 다시 붙이던 문제</h3><span class="one">연동 코드를 자동으로 끼워넣는 스크립트 작성</span></summary>
-    <div class="body">
+  <article class="case">
+    <div class="case-head"><h3>3. 3D 파일 업데이트할 때마다 연동 코드 다시 붙이던 문제</h3><span class="one">연동 코드를 자동으로 끼워넣는 스크립트 작성</span></div>
+      <span class="k">상황</span>
       <p>시뮬레이터가 HTML 파일 하나(약 5100줄)라 새 버전이 나올 때마다 저장/불러오기, 조이스틱 같은 코드를 손으로 다시 넣어야 했음. 몇 번 빠뜨려서 저장이 안 되는 일이 생김.</p>
-      <p>→ 원본에 연동 코드를 자동으로 끼워넣는 node 스크립트 작성 (<code>npm run embed:simulator</code>). 끼울 위치를 못 찾으면 에러 내고 멈추게 함.</p>
+      <span class="k">해결</span>
+      <p>원본에 연동 코드를 자동으로 끼워넣는 node 스크립트 작성 (<code>npm run embed:simulator</code>). 끼울 위치를 못 찾으면 에러 내고 멈추게 함.</p>
 <pre><code>// scripts/embed-simulator.js
 function rep(a, b, all) {
   const n = s.split(a).length - 1;
@@ -312,15 +309,13 @@ function rep(a, b, all) {
   s = all ? s.split(a).join(b) : s.replace(a, () =&gt; b);
 }</code></pre>
       <p>새 버전을 받으면 스크립트만 돌리면 되고, 조용히 빠지는 대신 어느 줄이 바뀌었는지 에러로 바로 보임.</p>
-    </div>
-  </details>
+  </article>
 
-  <details>
-    <summary><h3>4. 커뮤니티 미리보기 때문에 폰 브라우저가 꺼짐</h3><span class="one">3D 뷰어 대신 공유할 때 찍은 스크린샷 사용</span></summary>
-    <div class="body">
-      <b>상황</b>
+  <article class="case">
+    <div class="case-head"><h3>4. 커뮤니티 미리보기 때문에 폰 브라우저가 꺼짐</h3><span class="one">3D 뷰어 대신 공유할 때 찍은 스크린샷 사용</span></div>
+      <span class="k">상황</span>
       <p>글마다 3D 뷰어를 띄웠더니 폰에서 메모리 부족으로 탭이 죽고 커뮤니티 탭이 새로고침됨. 3D 페이지 하나가 도시·강 배경까지 그려서 무거움.</p>
-      <b>해결</b>
+      <span class="k">해결</span>
       <p>방을 저장·공유할 때 시뮬레이터 안에서 640×800 JPEG 한 장을 찍어 방 데이터에 같이 저장. 피드에는 사진만 보여주고, 눌렀을 때만 3D를 띄움.</p>
 <pre><code>// 시뮬레이터 쪽: 앱이 serialize 요청에 thumb: true를 보내면 사진도 같이 돌려줌
 function captureThumb() {
@@ -331,8 +326,7 @@ function captureThumb() {
   // finally에서 카메라·크기 원래대로
 }</code></pre>
       <p>사진 기능 전에 공유된 예전 글은 숨겨진 3D 화면 하나로 한 장씩 순서대로 찍고, 할 일이 없으면 3D 화면 자체를 없앰. 찍은 사진은 기기에 저장해서 다음부터는 바로 보임.</p>
-    </div>
-  </details>
+  </article>
 
   <h2 id="retro">회고</h2>
   <ul>
@@ -348,23 +342,5 @@ function captureThumb() {
   </footer>
 </main>
 
-<script>
-  (function () {
-    var btn = document.getElementById("toggle-all");
-    var items = document.querySelectorAll("details");
-    function sync() {
-      var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
-      btn.textContent = allOpen ? "모두 접기" : "모두 펼치기";
-    }
-    btn.addEventListener("click", function () {
-      var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
-      items.forEach(function (d) { d.open = !allOpen; });
-      sync();
-    });
-    items.forEach(function (d) { d.addEventListener("toggle", sync); });
-    // 인쇄·PDF로 저장할 때는 트러블슈팅을 모두 펼친 상태로
-    window.addEventListener("beforeprint", function () { items.forEach(function (d) { d.open = true; }); });
-  })();
-</script>
 </body>
 </html>
